@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+  var params = new URLSearchParams(window.location.search);
+
+  function pickThree() {
+    var options = [1, 2, 3, 4, 5];
+    for (var i = options.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var temp = options[i]; options[i] = options[j]; options[j] = temp;
+    }
+    return options.slice(0, 3);
+  }
+
+  var set1 = pickThree();
+  var set2 = pickThree();
+  var set3 = pickThree();
+
+  var url = 'https://hemminm.limesurvey.net/527322?lang=ja' +
+    '&field1=' + set1[0] + '&field2=' + set1[1] + '&field3=' + set1[2] +
+    '&field4=' + set2[0] + '&field5=' + set2[1] + '&field6=' + set2[2] +
+    '&field7=' + set3[0] + '&field8=' + set3[1] + '&field9=' + set3[2] +
+    '&PROLIFIC_PID=' + (params.get('PROLIFIC_PID') || '') +
+    '&STUDY_ID=' + (params.get('STUDY_ID') || '') +
+    '&SESSION_ID=' + (params.get('SESSION_ID') || '');
+
+  window.location.href = url;
+</script>
+</head>
+<body>Loading...</body>
+</html>
